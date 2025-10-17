@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 from . import models, schemas, crud
 from .database import engine, get_db, Base
 
-# crea tablas si no existen (dev)
+# create tables if non existent (dev)
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title='Truedines API')
@@ -58,7 +58,7 @@ def simulate_stage_endpoint(stage_id: int = Body(...), db: Session = Depends(get
         raise HTTPException(status_code=404, detail='Stage not found')
     riders = db.query(models.Rider).all()
     results = simulate_stage(db, stage, riders)
-    # guarda Result rows
+    # save Result rows
     for rider_id, time_s in results:
         r = models.Result(stage_id=stage.id, rider_id=rider_id, time_seconds=time_s)
         db.add(r)
