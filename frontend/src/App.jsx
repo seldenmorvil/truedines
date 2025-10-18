@@ -13,7 +13,7 @@ export default function App() {
 
   return (
     <div style={{ padding: 24, fontFamily: 'Inter, system-ui' }}>
-      <h1>Truedines — Starter</h1>
+      <h1>Truedines - Starter</h1>
       <section style={{ marginBottom: 24 }}>
         <h2>Teams</h2>
         <ul>
@@ -25,13 +25,21 @@ export default function App() {
 
       <section style={{ marginBottom: 24 }}>
         <h2>Riders</h2>
-        <table>
-          <thead><tr><th>Name</th><th>Team</th><th>Stamina</th><th>Climb</th></tr></thead>
+        <table style={{width: '40%', borderCollapse: 'collapse', tableLayout: 'fixed'}}>
+          <thead>
+	    <tr>
+	      <th style={{ width: '30%' }}>Name</th>
+	      <th style={{ width: '20%' }}>Team</th>
+	      <th style={{ width: '25%' }}>Stamina</th>
+	      <th style={{ width: '25%' }}>Climb</th>
+	    </tr>
+	  </thead>
           <tbody>
             {riders.map(r => (
               <tr key={r.id}>
                 <td>{r.name}</td>
-                <td>{r.team_id ?? '-'}</td>
+		    {/*	<td>{r.team_id ?? '-'}</td> */}
+                <td>{teams.find(t => t.id === r.team_id)?.name || 'Unknown'}</td>
                 <td>{r.stamina}</td>
                 <td>{r.climb}</td>
               </tr>
@@ -41,19 +49,30 @@ export default function App() {
       </section>
 
       <section>
-        <h2>Simulación</h2>
+        <h2>Simulation</h2>
         <button onClick={async () => {
           const res = await simulateStage(1)
           setSimResult(res)
-        }}>Simular etapa (stage_id=1)</button>
+        }}>Simulate stage (stage_id=1)</button>
 
         {simResult && (
           <div style={{ marginTop: 12 }}>
-            <h3>Resultados</h3>
+            <h3>Results</h3>
             <ol>
-              {simResult.results.map(r => (
-                <li key={r.rider_id}>{r.rider_id} — {Math.round(r.time_seconds)} s</li>
-              ))}
+              {simResult.results.map(r => {
+		const rider = riders.find(rid => rid.id === r.rider_id);
+		const team = rider
+		  ? teams.find(t => t.id === rider.team_id)
+		  : null;
+
+		return (
+		  <li key={r.rider_id}>
+		    {rider
+		      ? `${rider.name} (${team ? team.name : 'Unknown team'})`
+		      : `Rider ${r.rider_id}`} - {rider.nationality} - {Math.round(r.time_seconds)} s
+		  </li>
+		);
+	      })}
             </ol>
           </div>
         )}

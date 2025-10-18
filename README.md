@@ -20,3 +20,5 @@
 ```bash
 git clone https://github.com/seldenmorvil/truedines.git
 cd truedines
+docker compose build
+docker compose up

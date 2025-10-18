@@ -57,3 +57,6 @@ class Stage(StageBase):
     race_id: int
     class Config:
         orm_mode = True
+
+class SimulateStageIn(BaseModel):
+    stage_id: int

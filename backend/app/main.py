@@ -1,4 +1,5 @@
 from fastapi import FastAPI, Depends, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from . import models, schemas, crud
 from .database import engine, get_db, Base
@@ -7,6 +8,15 @@ from .database import engine, get_db, Base
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title='Truedines API')
+
+app.add_middleware(
+    CORSMiddleware,
+#    allow_origins=["*"],  # or ["http://localhost:3000"] for tighter security
+    allow_origins=["http://localhost:3000"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.get('/', tags=['root'])
 async def root():
@@ -52,10 +62,12 @@ from .sim import simulate_stage
 from fastapi import Body
 
 @app.post('/simulate_stage')
-def simulate_stage_endpoint(stage_id: int = Body(...), db: Session = Depends(get_db)):
+def simulate_stage_endpoint(input: schemas.SimulateStageIn, db: Session = Depends(get_db)):
+    stage_id = input.stage_id
     stage = db.query(models.Stage).filter(models.Stage.id == stage_id).first()
     if not stage:
         raise HTTPException(status_code=404, detail='Stage not found')
+
     riders = db.query(models.Rider).all()
     results = simulate_stage(db, stage, riders)
     # save Result rows
