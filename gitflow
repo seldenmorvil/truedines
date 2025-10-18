@@ -1,0 +1,46 @@
+#check
+git status
+git branch
+git push
+
+# create develop
+git checkout -b develop
+git push -u origin develop
+
+# create feature
+git checkout -b feature/frontend-style
+
+# commit and push
+git add .
+git commit -m ""
+git push origin feature/frontend-style
+
+# merge (op1)
+git checkout develop
+git merge --no-ff feature/frontend-style
+git push
+git checkout main
+git merge --no-ff develop
+git push
+
+# merge (op2)
+
+*PR* and merge
+
+# check
+git fetch origin
+
+# merge
+git checkout develop
+git pull
+git checkout main
+git pull
+git merge develop
+git push origin main
+
+# delete
+git branch -d feature/frontend-style # delete local
+git push origin --delete feature/frontend-style # delete remote
+
+# check
+git log --oneline -5
