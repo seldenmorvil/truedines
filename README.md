@@ -33,6 +33,7 @@ docker compose up
 ```
 
 Then open http://localhost
+
 Nginx serves the frontend and proxies API requests to the backend.
 
 ---
