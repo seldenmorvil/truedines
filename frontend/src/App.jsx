@@ -1,3 +1,7 @@
+// Truedines - Cycling Manager
+// Copyright (c) 2025 Sergio Jiménez-Monferrer
+// Licensed under a Non-Commercial Open Source License (see LICENSE file)
+
 import React, { useEffect, useState } from 'react'
 import { fetchRiders, fetchTeams, simulateStage } from './api'
 import './styles.css'

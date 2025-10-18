@@ -1,3 +1,7 @@
+# Truedines - Cycling Manager
+# Copyright (c) 2025 Sergio Jiménez-Monferrer
+# Licensed under a Non-Commercial Open Source License (see LICENSE file)
+
 import random
 
 # Very simple simulation: calculate time in seconds as a function of stats and profile

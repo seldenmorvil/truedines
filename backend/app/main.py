@@ -1,3 +1,7 @@
+# Truedines - Cycling Manager
+# Copyright (c) 2025 Sergio Jiménez-Monferrer
+# Licensed under a Non-Commercial Open Source License (see LICENSE file)
+
 from fastapi import FastAPI, Depends, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session

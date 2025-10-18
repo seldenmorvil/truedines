@@ -40,5 +40,8 @@ Nginx serves the frontend and proxies API requests to the backend.
 
 ## License
 
-MIT - open for educational or personal use
+This project is open-source and free for personal and educational use.
 
+Commercial use or redistribution is not permitted without explicit permission.
+
+See [LICENSE](./LICENSE) for full terms.

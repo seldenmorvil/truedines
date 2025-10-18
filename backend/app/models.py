@@ -1,3 +1,7 @@
+# Truedines - Cycling Manager
+# Copyright (c) 2025 Sergio Jiménez-Monferrer
+# Licensed under a Non-Commercial Open Source License (see LICENSE file)
+
 from sqlalchemy import Column, Integer, String, Float, ForeignKey, Table
 from sqlalchemy.orm import relationship
 from .database import Base
