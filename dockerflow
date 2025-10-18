@@ -1,0 +1,8 @@
+# Apagar y limpiar imágenes antiguas
+docker compose down --rmi all
+
+# Borrar imágenes sin etiqueta (por si quedan)
+docker image prune -f
+
+# Reconstruir limpio
+docker compose up --build
