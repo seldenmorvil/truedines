@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { fetchRiders, fetchTeams, simulateStage } from './api'
+import './styles.css'
 
 export default function App() {
   const [riders, setRiders] = useState([])
@@ -14,7 +15,7 @@ export default function App() {
   return (
     <div style={{ padding: 24, fontFamily: 'Inter, system-ui' }}>
       <h1>Truedines - Starter</h1>
-      <section style={{ marginBottom: 24 }}>
+      <section className="teams">
         <h2>Teams</h2>
         <ul>
           {teams.map(t => (
@@ -23,15 +24,15 @@ export default function App() {
         </ul>
       </section>
 
-      <section style={{ marginBottom: 24 }}>
+      <section className="riders">
         <h2>Riders</h2>
-        <table style={{width: '40%', borderCollapse: 'collapse', tableLayout: 'fixed'}}>
+        <table>
           <thead>
 	    <tr>
-	      <th style={{ width: '30%' }}>Name</th>
-	      <th style={{ width: '20%' }}>Team</th>
-	      <th style={{ width: '25%' }}>Stamina</th>
-	      <th style={{ width: '25%' }}>Climb</th>
+	      <th>Name</th>
+	      <th>Team</th>
+	      <th>Stamina</th>
+	      <th>Climb</th>
 	    </tr>
 	  </thead>
           <tbody>
@@ -48,13 +49,15 @@ export default function App() {
         </table>
       </section>
 
-      <section>
+      <section className="stages">
         <h2>Simulation</h2>
         <button onClick={async () => {
           const res = await simulateStage(1)
           setSimResult(res)
         }}>Simulate stage (stage_id=1)</button>
+      </section>
 
+      <section className="results">
         {simResult && (
           <div style={{ marginTop: 12 }}>
             <h3>Results</h3>
