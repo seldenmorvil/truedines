@@ -59,7 +59,9 @@ th, td {
   text-align: left;
   padding: 0.6rem 0.8rem;
   border-bottom: 1px solid #e5e7eb;
-  min-width: 100px;
+  min-width: 40px;
+  max-width: 140px;
+  white-space: nowrap;
 }
 
 /* Alternate rows for visibility */

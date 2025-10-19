@@ -7,3 +7,13 @@ backend/app/
 frontend/src/
 	App.jsx		Teams, Riders, Races/Stages, Simulations (Results)
 
+
+1. Change columns in models.py
+2. Adjust schemas.py (Pydantic's BaseModel should match fields)
+3. Delete cycling.db
+4. docker compose restart backend
+5. Adjust crud.py and main.py
+
+6. Modify App.jsx to show in frontend
+7. Include new calculations in sim.py
+
