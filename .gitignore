@@ -4,7 +4,7 @@
 
 # python
 __pycache__/
-*/__pycache__/
+backend/app/__pycache__/
 *.pyc
 *.pyo
 *.pyd
