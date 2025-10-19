@@ -57,8 +57,19 @@ export default function App() {
 	    <tr>
 	      <th>Name</th>
 	      <th>Team</th>
-	      <th>Stamina</th>
-	      <th>Climb</th>
+	      <th>Age</th>
+	      <th>NAT</th>
+	      <th>FO</th>
+	      <th>MO</th>
+	      <th>ST</th>
+              <th>PU</th>
+              <th>SP</th>
+	      <th>CL</th>
+              <th>HI</th>
+              <th>DO</th>
+              <th>CO</th>
+              <th>TT</th>
+              <th>OV</th>
 	    </tr>
 	  </thead>
           <tbody>
@@ -66,8 +77,19 @@ export default function App() {
               <tr key={r.id}>
                 <td>{r.name}</td>
                 <td>{teams.find(t => t.id === r.team_id)?.name || 'Unknown'}</td>
+                <td>{r.age}</td>
+                <td>{r.nationality}</td>
+                <td>{r.form}</td>
+                <td>{r.morale}</td>
                 <td>{r.stamina}</td>
+                <td>{r.punch}</td>
+                <td>{r.sprint}</td>
                 <td>{r.climb}</td>
+                <td>{r.hill}</td>
+                <td>{r.downhill}</td>
+                <td>{r.cobbles}</td>
+                <td>{r.time_trial}</td>
+                <td>{r.overall_rating}</td>
               </tr>
             ))}
           </tbody>

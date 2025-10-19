@@ -10,7 +10,10 @@ def get_teams(db: Session, skip: int = 0, limit: int = 100):
     return db.query(models.Team).offset(skip).limit(limit).all()
 
 def create_team(db: Session, team: schemas.TeamCreate):
-    db_team = models.Team(name=team.name, country=team.country, logo=team.logo)
+    db_team = models.Team(
+            name=team.name, country=team.country, budget=team.budget,
+            ranking_points=team.ranking_points, manager_name=team.manager_name,
+            founded_year=team.founded_year, sponsor=team.sponsor, logo=team.logo)
     db.add(db_team)
     db.commit()
     db.refresh(db_team)
