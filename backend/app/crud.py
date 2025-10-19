@@ -47,3 +47,7 @@ def create_stage(db: Session, stage: schemas.StageCreate):
     db.commit()
     db.refresh(db_stage)
     return db_stage
+
+def get_stages_by_race(db: Session, race_id: int):
+    return db.query(models.Stage).filter(models.Stage.race_id == race_id).all()
+
