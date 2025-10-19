@@ -1,9 +1,9 @@
 - Modify database architecture for teams and riders
+- Modify database architecture for races and stages
 - Modify stage construction
-- Modify list of stages
 - Add authentication (users / login)
-- Store agg standings and stats
-- Integrate genAI for cyclists, jerseys, teams...
+- Store aggregate standings and stats
+- Integrate genAI for cyclists, jerseys, teams, races...
 - Migrate to PostgreSQL (prod)
 - Deploy on free service (Render, Railway...)
 - 2D and 3D models

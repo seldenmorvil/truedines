@@ -15,7 +15,6 @@ app = FastAPI(title='Truedines API')
 
 app.add_middleware(
     CORSMiddleware,
-#    allow_origins=["*"],  # or ["http://localhost:3000"] for tighter security
     allow_origins=["http://localhost:3000"],
     allow_credentials=True,
     allow_methods=["*"],
@@ -61,6 +60,10 @@ def create_stage(stage: schemas.StageCreate, db: Session = Depends(get_db)):
 def list_stages(skip: int = 0, limit: int = 100, db: Session = Depends(get_db)):
     return crud.get_stages(db, skip, limit)
 
+@app.get('/races/{race_id}/stages', response_model=list[schemas.Stage])
+def list_stages_by_race(race_id: int, db: Session = Depends(get_db)):
+    return crud.get_stages_by_race(db, race_id)
+
 # Simulate stage endpoint (simple)
 from .sim import simulate_stage
 from fastapi import Body
@@ -81,5 +84,6 @@ def simulate_stage_endpoint(input: schemas.SimulateStageIn, db: Session = Depend
     db.commit()
     return {
         'stage_id': stage.id,
+        'stage_name': stage.name,
         'results': [{'rider_id': r[0], 'time_seconds': r[1]} for r in results]
     }
