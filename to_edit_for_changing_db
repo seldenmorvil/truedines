@@ -1,0 +1,9 @@
+backend/app/
+	crud.py		Teams, Riders, Races/Stages
+	main.py		Teams, Riders, Races/Stages, Simulations (Results)
+	models.py	Teams, Riders, Races/Stages, Results
+	schemas.py	Teams, Riders, Races/Stages, Simulations
+	sim.py		Stage, Riders, Results
+frontend/src/
+	App.jsx		Teams, Riders, Races/Stages, Simulations (Results)
+
