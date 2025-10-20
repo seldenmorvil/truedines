@@ -121,7 +121,7 @@ export default function App() {
               <option value="">-- Choose a stage --</option>
               {stages.map(s => (
                 <option key={s.id} value={s.id}>
-                  Stage {s.id} — {s.name ?? `${s.distance_km} km`}
+                  Stage {s.id} - {s.name} ({s.profile}, {s.distance_km} km)
                 </option>
               ))}
             </select>
@@ -149,22 +149,44 @@ export default function App() {
         {simResult && (
           <div style={{ marginTop: 12 }}>
             <h2>Results ({simResult.stage_name})</h2>
-            <ol>
-              {simResult.results.map(r => {
-		const rider = riders.find(rid => rid.id === r.rider_id);
-		const team = rider
-		  ? teams.find(t => t.id === rider.team_id)
-		  : null;
-
-		return (
-		  <li key={r.rider_id}>
-		    {rider
-		      ? `${rider.name} (${team ? team.name : 'Unknown team'})`
-		      : `Rider ${r.rider_id}`} - {rider.nationality} - {Math.round(r.time_seconds)} s
-		  </li>
-		);
-	      })}
-            </ol>
+	    <table className="results">
+	      <thead>
+		<tr>
+		  <th></th>
+		  <th>Name</th>
+		  <th>Team</th>
+		  <th>NAT</th>
+		  <th>Time</th>
+		  <th>Gap</th>
+		</tr>
+	      </thead>
+	      <tbody>
+		{simResult.results.map((r, index) => {
+		  const rider = riders.find(rid => rid.id === r.rider_id);
+		  const team = rider
+		    ? teams.find(t => t.id === rider.team_id)
+		    : null;
+		  const leaderTime = simResult.results[0]?.time_seconds;
+		  const time_h = Math.floor(r.time_seconds/3600);
+                  const time_m = Math.floor((r.time_seconds-time_h*3600)/60);
+                  const time_s = Math.round((r.time_seconds-time_h*3600-time_m*60)*100)/100;
+		  const gap = r.time_seconds - leaderTime;
+		  const gap_h = Math.floor(gap/3600);
+		  const gap_m = Math.floor((gap-gap_h*3600)/60);
+		  const gap_s = Math.round((gap-gap_h*3600-gap_m*60));
+		  return (
+		    <tr key={r.rider_id}>
+		      <td>{index + 1}</td>
+		      <td>{rider ? rider.name : `Rider ${r.rider_id}`}</td>
+		      <td>{team ? team.name : 'Unknown team'}</td>
+		      <td>{rider?.nationality || '-'}</td>
+		      <td>{time_h === 0 ? '' : `${time_h}h`} {time_m === 0 ? '' : `${time_m}m`} {time_s === 0 ? '' : `${time_s}s`}</td>
+		      <td>{index === 0 ? '-' : '+'} {gap_h === 0 ? '' : `${gap_h}h`} {gap_m === 0 ? '' : `${gap_m}m`} {gap_s === 0 ? '' : `${gap_s}s`}</td>
+		    </tr>
+		  );
+		})}
+	      </tbody>
+            </table>
           </div>
         )}
       </section>
